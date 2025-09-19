@@ -1,0 +1,37 @@
+# --- Build artifacts ---
+*.o
+*.d
+*.elf
+*.bin
+*.hex
+*.map
+*.lst
+*.srec
+
+# --- IDE specific ---
+# STM32CubeIDE / Eclipse CDT
+*.launch
+*.log
+*.settings/
+*.metadata/
+*.project
+*.cproject
+*.language.settings.xml
+
+# --- Build directories ---
+/Debug/
+/Release/
+/build/
+/out/
+
+# --- OS / Editor clutter ---
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.bak
+*.tmp
+
+# --- Generated code (optional) ---
+# If you regenerate CubeMX files often, consider ignoring:
+MX/**
