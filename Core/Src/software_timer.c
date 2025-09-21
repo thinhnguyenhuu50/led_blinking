@@ -16,7 +16,19 @@ static struct {
 	int flag;
 } timer[MAX_TIMER];
 
+/* Private */
+void timer_run() {
+	for (int i = 0; i < MAX_TIMER; ++i) {
+		if (timer[i].counter > 0) {
+			--timer[i].counter;
+			if (timer[i].counter <= 0) {
+				timer[i].flag = 1;
+			}
+		}
+	}
+}
 
+/* Public */
 void timer_init() {
 	HAL_TIM_Base_Start_IT(&htim2);
 }
@@ -34,14 +46,7 @@ int timer_is_expired(int index) {
 }
 
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
-	for (int i = 0; i < MAX_TIMER; ++i) {
-		if (timer[i].counter > 0) {
-			--timer[i].counter;
-			if (timer[i].counter <= 0) {
-				timer[i].flag = 1;
-			}
-		}
-	}
+	timer_run();
 }
 
 
